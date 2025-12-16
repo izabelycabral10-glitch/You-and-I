@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Presente </title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body >
+h1 {
+  font-family: 'Dancing Script', cursive;
+}
+p {
+  font-family: 'Poppins', sans-serif;
+}
+
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== FUNDO COM BLUR ===== */
+.bg-blur {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #3c096c, #05010a 70%);
+  z-index: -2;
+  transition: filter 0.3s ease;
+}
+
+/* ===== FADE ===== */
+.fade {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TELA DE SENHA ===== */
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #3c096c, #05010a 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 1s ease, backdrop-filter 1s ease;
+}
+
+.lock-box {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(14px);
+  padding: 30px 25px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 330px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+}
+
+.lock-box h2 {
+  margin-bottom: 8px;
+  color: #e0aaff;
+}
+
+.lock-box p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 15px;
+}
+
+.lock-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.lock-box button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #9d4edd, #5a189a);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lock-box span {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #ff6b6b;
+}
+
+/* ===== CONTEÚDO ===== */
+#content {
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 45px 20px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+}
+
+header p {
+  opacity: 0.85;
+  margin-top: 5px;
+}
+
+/* GALERIA */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  padding: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+  transition: transform 0.4s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.07);
+}
+
+/* TEXTO */
+.text-section {
+  padding: 35px 20px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.text-section h2 {
+  color: #e0aaff;
+  margin-bottom: 22px;
+  font-size: 2rem;
+}
+
+.text-section p {
+  line-height: 1.9;
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+}
+
+/* PLAYER */
+.music-player {
+  background: linear-gradient(160deg, #240046, #10002b);
+  border-radius: 24px;
+  max-width: 380px;
+  margin: 45px auto;
+  padding: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+}
+
+.music-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.music-info img {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.music-info h3 {
+  font-size: 1rem;
+}
+
+.music-info span {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+audio {
+  width: 100%;
+  margin-top: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FUNDO -->
+<div class="bg-blur"></div>
+
+<!--  SENHA -->
+<div id="lock-screen">
+  <div class="lock-box">
+    <h2> Acesso restrito</h2>
+    <p>Dica: <strong>nome do nosso grupo favorito abreviado</strong></p>
+    <input type="password" id="password" placeholder="Digite a senha">
+    <button onclick="checkPassword()">Entrar</button>
+    <span id="error">Senha incorreta </span>
+  </div>
+</div>
+
+<!--  CONTEÚDO -->
+<div id="content" class="fade">
+
+<header class="fade">
+  <h1> Nosso Momento </h1>
+  <p>Feito com carinho, so pra voce</p>
+</header>
+
+<section class="gallery fade">
+  <img src="foto1.jpg">
+  <img src="foto3.jpg">
+  <img src="foto4.jpg">
+  <img src="foto5.jpg">
+  <img src="foto6.jpg">
+  <img src="foto7.jpg">
+  <img src="foto8.jpg">
+   <img src="foto9.jpg">
+  <img src="foto10.jpg">
+  <img src="foto11.jpg">
+  <img src="foto12.jpg">
+  <img src="foto13.jpg">
+  <img src="foto14.jpg">
+  <img src="foto15.jpg">
+  <img src="foto16.jpg">
+</section>
+
+<section class="text-section fade">
+  <h2>Uma mensagem pra voce</h2>
+
+ </section>
+
+<section class="music-player fade">
+  <div class="music-info">
+    <img src="album.jpg">
+    <div>
+      <h3>Cover Me</h3>
+      <span>Stray Kids</span>
+    </div>
+  </div>
+  <audio controls>
+    <source src="cover-me.mp3" 
+
+</section>
+  <img src="foto2.jpg">
+
+<footer class="fade">
+  Feito com amor 
+</footer>
+
+</div>
+
+<script>
+/* ===== SENHA ===== */
+function checkPassword() {
+  const password = document.getElementById("password").value.toLowerCase();
+  const error = document.getElementById("error");
+  const lock = document.getElementById("lock-screen");
+  const content = document.getElementById("content");
+
+  if (password === "skz") {
+    error.style.display = "none";
+    lock.style.opacity = "0";
+    lock.style.backdropFilter = "blur(20px)";
+
+    setTimeout(() => {
+      lock.style.display = "none";
+      content.style.display = "block";
+    }, 1000);
+  } else {
+    error.style.display = "block";
+  }
+}
+
+/* ===== BLUR DINÂMICO NO SCROLL ===== */
+window.addEventListener("scroll", () => {
+  const blurLayer = document.querySelector(".bg-blur");
+  const scrollY = window.scrollY;
+  const blurValue = Math.min(scrollY / 80, 12);
+  blurLayer.style.filter = `blur(${blurValue}px)`;
+});
+</script>
+
+<script>
+  document.addEventListener("click", function () {
+    const musica = document.getElementById("musica");
+    musica.play();
+  }, { once: true });
+</script>
+<style.img src="foto2.jpg".gallery
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+.gallery img {
+  width: 130px;
+  height: 160px;
+  object-fit: cover;
+  background: #111;
+  padding: 8px 8px 18px 8px; /* borda inferior maior */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.6);
+  transition: transform .4s ease;
+.gallery img:active {
+  transform: scale(1.08) rotate(1deg);>
+</body>
+</html>
+<audio id="musica" loop>
+  <source src="cover-me.mp3" type="audio/mpeg">
+</audio>
+Nosso Momento</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #2a003f, #000);
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      padding: 30px 20px;
+      font-size: 2rem;
+    }
+
+    .text {
+      padding: 25px 20px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      animation: fadeIn 2s ease forwards;
+      opacity: 0
+      to { opacity: 1; }
+    }
+
+    /* POLAROID NO MEIO DO TEXTO */
+    .polaroid-text {
+      width: 160px;
+      height: 200px;
+      object-fit: cover;
+      background: #111;
+      padding: 10px 10px 26px;
+      border-radius: 14px;
+      box-shadow: 0 15px 30px rgba(0,0,0,.7);
+      margin: 35px auto;
+      display: block;
+      filter: blur(6px);
+      animation: unblur 2s ease forwards;
+      transform: rotate(-1.5deg);
+    }
+
+    @keyframes unblur {
+      to { filter: blur(0); }
+    }
+
+    @media (max-width: 480px) {
+      .polaroid-text {
+        width: 140px;
+        height: 180px;
+      }
+    }
+
+    footer {
+      padding: 30px 10px;
+      opacity: .7;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<script>
+  window.onbeforeunload = function () {
+    window.scrollTo(0, 0);
+  };
+
+  window.onload = function () {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 100);
+  };
+</script>
+
+<body>
+
+  <section class="text">
+    <p>
+      Oi amiga, voce e incrivel sabia, eu nao sei o que seria de mim sem voce, voce ta longe, eu sinto tanto sua falta, voce e meu porto seguro, minha casa, sempre esteve la pra me ajudar, me apoiar, e cuidar de mim, eu te amo muito.
+Sabe, almas gemeas nem sempre sao casais, as vezes sao amigos e acredito que somos almas gemeas, poderia comparar a gente a nossa dupla favorita, Han e Hyunjin, os Samsung, ou ate mesmo ao Hyunjin e o Felix, os Hyunlix ou Han e Lee know, os Minsung, independente de que dupla nos formos em nosso grupo favorito, pra mim sempre seremos Laura e Izabely, duas escandalosas, que so sabem fala de Stray Kids e coreanos.
+    </p>
+
+    <img src="foto5.jpg" class="polaroid-text">
+
+    <p>
+    Laura, eu escrevo isso com sentimentos puros e sinceros, eu morreria e mataria por voce, a minha melhor amiga, e digo mais, eu arriscaria o maior desafio do mundo por voce, viver, eu viveria por voce, mesmo que eu tenha problemas as vezes, me sinta sozinha, eu sempre coloco na minha mente, eu nao posso desistir, eu tenho que viver pela Laura, a minha melhor amiga.
+As vezes penso....existe um mito japones que afirma que toda pessoa tem um fio vermelho ligado aos dedos que esta ligado a outra pessoa, mas e se, no final das contas, temos dois? Um ligado a nosso futuro marido coreano, e um liga a gente, faz sentido ne? Eu gosto de pensar nisso, talvez isso afirme que...todo mundo tem dois fios ne? Parece idiota mas pra mim e real, talvez essa nem seja a primeira vez que nos conhecemos, talvez em outras vidas, sempre fomos melhores amigas, e eu acredito muito nisso, e serio, acho que se eu pudesse resumir nossa amizade em palavras, diria que seria Criancas Perdidas ou em outra lingua, Stray Kids, acho que gostamos deles por causa disso, nos identificamos com eles, duas pessoas que viviam num abismo fundo e escuro e que acharam a luz uma na outra, isso parece soar meio literario mas e sincero.
+
+    </p>
+    
+    <img src="foto6.jpg" class="polaroid-text">
+
+    <p>
+E mencionando luz acredito que deve estar se perguntando, por que eu escolhi cover me pra musica que nos define? Bem, cover me de uma forma sigilosa mas clara ao mesmo tempo, fala sobre alguem que mesmo tendo varias pessoas a sua volta, encontrou a luz em apenas uma pessoa, mas essa pessoa esta longe, e..acho que e meio que isso que vi em voce, a luz em alguem, mas que agora ta longe, me pergunto se voce tambem viu isso em mim, espero que sim, e acho que essa musica retrata muito nos duas, alem de ser uma musica que de certa forma nos marcou, mas eu diria tambem que somos muito You and I do One Direction, especificamente no refrao:
+You and I (Voce e eu),
+We don't want to be like them (Nao queremos ser iguais a eles),
+We can make it 'till the end (Nos podemos chegar ate o fim),
+Nothing can come between (Nada pode ficar entre),
+You and I (Voce e eu),
+Not even the gods above (Nem mesmo os deuses la em cima),
+Can separate the two of us (Podem separar nos dois),
+No, nothing can come between (Nao, nada pode ficar entre),
+You and I (Voce e eu)
+
+    </p>
+        <img src="foto7.jpg" class="polaroid-text">
+        
+        <p>
+  Nao esta errado ne? Que o refrao dessa musica me lembra muito nos duas, mas cover me com certeza foi a que se encaixou perfeitamente.
+Eu tenho tanto medo de te perde, eu quero viver e explorar a vida com voce ao meu lado, voce nao e so minha amiga, nem minha melhor amiga, voce e a minha irma, de outra mae, de outra familia, mas minha Irma, nao e de sangue mas sei que se voce precisar do meu e vou dar, e eu te amo muito por ser tao incrivel, por ser essa pessoa magnifica na minha vida, serio, meu mundo com voce se tornou tao suportavel, incrivel, animado, colorido, quero explorar o mundo com voce quero ir pra Coreia com voce, sair pra baladas com voce, ir pra shoppings, lojas, conveniencias, karokes, ate bares, com voce, e apenas com voce, pra mim o que vale e que voce vai estar la, nem que fiquemos em silencio vendo tiktok, ou sentadas bebadas de Soju nas ruas de Seul, mas eu vou estar com voce, e isso que importa, o silencio se torna confortavel com voce, tudo se torna especial com voce, por perto, voce, mudou minha vida, e faz falta quando nao esta nela, eu nunca me diverti tanto com alguem igual me divirto com voce, voce me aceitou, me escutou, gostou de mim do jeito que sou, e esse sentimento e reciproco, entao por favor, nem sei se voce vai ler tudo isso, mas nunca saia da minha vida Laura, voce e a melhor amiga do mundo, quero que sejamos duas loucas com 23 e 26 anos andando,  pulando e rindo igual duas retardadas pelas ruas de Seul, Tokyo,Paris, Nova York, Madri, todos, todos os lugares do mundo, eu quero que seja nos duas, eu e voce e mais ninguem, quero viver com voce numa casa montada por achados da Shoppe, quero estar idosa mas com uma idosa mais rabugenta que eu do meu lado, quero sempre estar junto a voce e que possamos morrer falando "eu nao me arrependo dessa amizade".
+Eu te amo muito Laura, e esse e meu texto meio grandinho pra voce, se voce leu tudo manda uma mensagem falando Pastel, pra eu corfirma hehehe, e e isso, te amo muito irma.
+ Eu te amo,
+ I love you,
+ Saranghae,
+ Te amo,
+ wo ai ni,
+aishiteru,
+ Te amo
+
+
+
+
+<h1>Terca-Feira, 16 de Dezembro de 2025 <h1>
+<h1>Ass: Izabely( 18 anos )<h1>
+
+
+    <img src="foto8.jpg" class="polaroid-text">
+    <p>
+  </section>
+
+  <footer>
+    Feito com amor 
+  </footer>
+<style> .polaroid-text {
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  background: #111;
+  padding: 10px 10px 26px;
+  border-radius: 14px;
+  box-shadow: 0 15px 30px rgba(0,0,0,.7);
+  margin: 35px auto;
+  display: block;
+  filter: blur(6px);
+  animation: unblur 2s ease forwards;
+  transform: rotate(-1.5deg);
+}
+
+@keyframes unblur {
+  to { filter: blur(0); }
